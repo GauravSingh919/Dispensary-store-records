@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blockbuster Food Festival Menu</title>
+  <style>
+    :root {
+      --purple-bg: #5f2987;
+      --beige-panel: #fcf6ec;
+      --text-dark: #0f74b4;
+      --text-meta: #607d8b;
+      --veg: #18a65f;
+      --non-veg: #cf4f4d;
+      --yellow-badge: #fedd00;
+      --card-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+      background: var(--purple-bg);
+      color: var(--text-dark);
+      overflow: auto;
+    }
+
+    .poster {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      margin: 0 auto;
+      background: var(--purple-bg);
+      overflow: hidden;
+    }
+
+    .header {
+      padding: 44px 40px 20px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .header img {
+      display: block;
+      width: 360px;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto;
+    }
+
+    .card-wrapper-container {
+      position: relative;
+      width: 940px;
+      margin: 12px auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+      z-index: 2;
+    }
+
+    .card-wrapper {
+      position: relative;
+      background: var(--beige-panel);
+      box-shadow: var(--card-shadow);
+      overflow: visible;
+      padding: 38px 34px 34px;
+    }
+
+    .card-wrapper-top {
+      width: 84%;
+      align-self: flex-start;
+      z-index: 3;
+    }
+
+    .card-wrapper-bottom {
+      width: 88%;
+      align-self: flex-end;
+      z-index: 2;
+      padding-bottom: 36px;
+    }
+
+    .menu-section {
+      position: relative;
+      z-index: 2;
+    }
+
+    .menu-list {
+      list-style: none;
+    }
+
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      margin-bottom: 14px;
+    }
+
+    .menu-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .item-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .item-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 2px;
+    }
+
+    .dot {
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--veg);
+      display: inline-block;
+      position: relative;
+      flex: 0 0 18px;
+      margin-top: 2px;
+    }
+
+    .dot::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-radius: 999px;
+      background: var(--veg);
+    }
+
+    .dot.non-veg {
+      border-color: var(--non-veg);
+    }
+
+    .dot.non-veg::after {
+      background: var(--non-veg);
+    }
+
+    .item-name {
+      font-size: 32px;
+      line-height: 1.2;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .item-meta {
+      margin-left: 28px;
+      font-size: 16px;
+      color: var(--text-meta);
+      font-weight: 500;
+    }
+
+    .price {
+      font-size: 32px;
+      line-height: 1;
+      font-weight: 900;
+      color: var(--text-dark);
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    .menu-card-bg {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -22px;
+      height: 64px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .menu-card-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: bottom center;
+      display: block;
+    }
+
+    .juice-image,
+    .vada-image,
+    .cake-image {
+      position: absolute;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .juice-image {
+      left: 26px;
+      top: 154px;
+      width: 178px;
+    }
+
+    .vada-image {
+      right: 44px;
+      top: 772px;
+      width: 202px;
+    }
+
+    .cake-image {
+      left: 66px;
+      bottom: 212px;
+      width: 130px;
+    }
+
+    .juice-image img,
+    .vada-image img,
+    .cake-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .footer-disclaimer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 26px 54px 30px;
+      color: #fff;
+      font-size: 16px;
+      line-height: 1.55;
+      text-align: center;
+      z-index: 5;
+    }
+  </style>
+</head>
+<body>
+  <main class="poster">
+    <header class="header">
+      <img src="https://i.ibb.co/234ThhDX/food-festival.png" alt="Blockbuster Food Festival">
+    </header>
+
+    <div class="card-wrapper-container">
+      <div class="juice-image">
+        <img src="https://i.ibb.co/bRzQ6Tk5/juice-glass.png" alt="">
+      </div>
+
+      <article class="card-wrapper card-wrapper-top">
+        <section class="menu-section">
+          <ul class="menu-list">
+            <li class="menu-item">
+              <div class="item-info">
+                <div class="item-head">
+                  <span class="dot" aria-hidden="true"></span>
+                  <div class="item-name">Very Berry Smoothie</div>
+                </div>
+                <div class="item-meta">400ml | 450kcal</div>
+              </div>
+              <span class="price">₹280</span>
+            </li>
+            <li class="menu-item">
+              <div class="item-info">
+                <div class="item-head">
+                  <span class="dot" aria-hidden="true"></span>
+                  <div class="item-name">Makai Seekh Kebab</div>
+                </div>
+                <div class="item-meta">4pcs | 325kcal</div>
+              </div>
+              <span class="price">₹310</span>
+            </li>
+            <li class="menu-item">
+              <div class="item-info">
+                <div class="item-head">
+                  <span class="dot" aria-hidden="true"></span>
+                  <div class="item-name">Cheese Jalapeno Fritters</div>
+                </div>
+                <div class="item-meta">3pcs | 311kcal</div>
+              </div>
+              <span class="price">₹310</span>
+            </li>
+            <li class="menu-item">
+              <div class="item-info">
+                <div class="item-head">
+                  <span class="dot" aria-hidden="true"></span>
+                  <div class="item-name">South Special Dal Vada Tikki</div>
+                </div>
+                <div class="item-meta">4pcs | 250kcal</div>
+              </div>
+              <span class="price">₹310</span>
+            </li>
+            <li class="menu-item">
+              <div class="item-info">
+                <div class="item-head">
+                  <span class="dot" aria-hidden="true"></span>
+                  <div class="item-name">Rajasthani Aloo Pyaaz Kachori</div>
+                </div>
+                <div class="item-meta">5pcs | 180kcal</div>
+              </div>
+              <span class="price">₹290</span>
+            </li>
+            <li class="menu-item">
+              <div class="item-info">
+                <div class="item-head">
+                  <span class="dot" aria-hidden="true"></span>
+                  <div class="item-name">Potato Cheese Bomb</div>
+                </div>
+                <div class="item-meta">6pcs | 310kcal</div>
+              </div>
+              <span class="price">₹290</span>
+            </li>
+            <li class="menu-item">
+              <div class="item-info">
+                <div class="item-head">
+                  <span class="dot" aria-hidden="true"></span>
+                  <div class="item-name">Hot Garlic Veg Kurkure Momos</div>
+                </div>
+                <div class="item-meta">5pcs | 325kcal</div>
+              </div>
+              <span class="price">₹270</span>
+            </li>
+          </ul>
+        </section>
+        <span class="menu-card-bg">
+          <img src="https://i.ibb.co/Pz13ksnF/bg.png" alt="">
+        </span>
+      </article>
+
+      <div class="vada-image">
+        <img src="https://i.ibb.co/hRm3Dttp/vada.png" alt="">
+      </div>
+
+      <article class="card-wrapper card-wrapper-bottom">
+        <section class="menu-section">
+          <ul class="menu-list">
+            <li class="menu-item">
+              <div class="item-info">
+                <div class="item-head">
+                  <span class="dot" aria-hidden="true"></span>
+                  <div class="item-name">Thai Sweet Chilli Corn (Large)</div>
+                </div>
+                <div class="item-meta">240g | 450kcal</div>
+              </div>
+              <span class="price">₹260</span>
+            </li>
+            <li class="menu-item">
+              <div class="item-info">
+                <div class="item-head">
+                  <span class="dot" aria-hidden="true"></span>
+                  <div class="item-name">Peri Peri Fries</div>
+                </div>
+                <div class="item-meta">100g | 200kcal</div>
+              </div>
+              <span class="price">₹260</span>
+            </li>
+            <li class="menu-item">
+              <div class="item-info">
+                <div class="item-head">
+                  <span class="dot" aria-hidden="true"></span>
+                  <div class="item-name">Classic Vegetable Upma</div>
+                </div>
+                <div class="item-meta">225g | 525kcal</div>
+              </div>
+              <span class="price">₹250</span>
+            </li>
+            <li class="menu-item">
+              <div class="item-info">
+                <div class="item-head">
+                  <span class="dot non-veg" aria-hidden="true"></span>
+                  <div class="item-name">Crispy Peri Peri Chicken</div>
+                </div>
+                <div class="item-meta">4pcs | 400kcal</div>
+              </div>
+              <span class="price">₹310</span>
+            </li>
+            <li class="menu-item">
+              <div class="item-info">
+                <div class="item-head">
+                  <span class="dot non-veg" aria-hidden="true"></span>
+                  <div class="item-name">Cheese Chicken Kurkure Momos</div>
+                </div>
+                <div class="item-meta">5pcs | 475kcal</div>
+              </div>
+              <span class="price">₹310</span>
+            </li>
+            <li class="menu-item">
+              <div class="item-info">
+                <div class="item-head">
+                  <span class="dot" aria-hidden="true"></span>
+                  <div class="item-name">Peanut Butter Cheesecake</div>
+                </div>
+                <div class="item-meta">1pc | 397kcal</div>
+              </div>
+              <span class="price">₹230</span>
+            </li>
+            <li class="menu-item">
+              <div class="item-info">
+                <div class="item-head">
+                  <span class="dot non-veg" aria-hidden="true"></span>
+                  <div class="item-name">Fried Ice Cream</div>
+                </div>
+                <div class="item-meta">1pc | 770kcal</div>
+              </div>
+              <span class="price">₹230</span>
+            </li>
+          </ul>
+        </section>
+        <span class="menu-card-bg">
+          <img src="https://i.ibb.co/Pz13ksnF/bg.png" alt="">
+        </span>
+      </article>
+    </div>
+
+    <div class="cake-image">
+      <img src="https://i.ibb.co/3mS6QR2G/cake.png" alt="">
+    </div>
+
+    <footer class="footer-disclaimer">
+      *Images are for illustration purposes only | Prices are inclusive of all taxes | These are limited time offerings, products are subject to availability | The products may contain allergens. For detailed allergen information, please refer to the allergens sheet available at the cinema. An average active adult requires 2000 kcal per day, however calorie needs may vary | T&C Apply.
+    </footer>
+  </main>
+</body>
+</html>
